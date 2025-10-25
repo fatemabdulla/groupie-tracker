@@ -33,6 +33,7 @@ func main() {
 			handlers.ErrorPageHandler(w, http.StatusNotFound, "404 - Not Found: "+r.URL.Path)
 		}
 	})
+	http.HandleFunc("/artists", handlers.ArtistsHandler)
 	
 
 	log.Println("Server starting on :8080...")
