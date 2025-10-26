@@ -4,10 +4,12 @@ import (
 	"html/template"
 	"log"
 	"main/handlers"
+	"main/models"
 	"net/http"
 )
 
 var tpl *template.Template
+var ApiData *models.APIdata
 
 func main() {
 	var err error
@@ -20,6 +22,7 @@ func main() {
 
 	// pass template reference to handlers
 	handlers.SetTemplates(tpl)
+	handlers.SetApiData(ApiData)
 
 	// serve static files (css, js, images) from ./static folder
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
@@ -34,7 +37,6 @@ func main() {
 		}
 	})
 	http.HandleFunc("/artists", handlers.ArtistsHandler)
-	
 
 	log.Println("Server starting on :8080...")
 	http.ListenAndServe(":8080", nil)

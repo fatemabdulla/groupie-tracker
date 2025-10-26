@@ -63,6 +63,7 @@ func ArtistsHandler(w http.ResponseWriter, r *http.Request) {
 	// Parse JSON into slice of Artists
 	var artists []models.Artist
 	err = json.Unmarshal(body, &artists)
+	fmt.Println(artists[3])
 	if err != nil {
 		fmt.Println("Error parsing JSON:", err)
 		return
@@ -71,7 +72,6 @@ func ArtistsHandler(w http.ResponseWriter, r *http.Request) {
 	// Print results
 	fmt.Printf("Successfully fetched %d artists\n\n", len(artists))
 
-	
 	/* for _, artist := range artists {
 		fmt.Printf("Artist #%d:\n", artist.ID)
 		fmt.Printf("  Name: %s\n", artist.Name)
@@ -80,8 +80,8 @@ func ArtistsHandler(w http.ResponseWriter, r *http.Request) {
 		fmt.Println()
 	} */
 	w.Header().Set("Content-Type", "application/json")
+	ApiData.Artists = artists
 
 	json.NewEncoder(w).Encode(artists)
-	
 
 }
