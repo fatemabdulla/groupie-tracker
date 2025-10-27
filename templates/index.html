@@ -7,15 +7,25 @@
     <title>Home - Groupie Tracker</title>
   </head>
   <body>
-    <h1>Groupie Tracker</h1>
-    {{range .Artists}}
-    <div class="artist-card">
-      <img src="{{.Image}}" alt="{{.Name}}" />
-      <h3>{{.Name}}</h3>
-      <p>Created: {{.CreationDate}}</p>
-      <p>Members: {{len .Members}}</p>
-      <a href="/artist/{{.ID}}">View Details</a>
+    <div id="hero-section">
+      <video autoplay muted loop id="bgVideo">
+        <source src="/static/bg-vid.mp4" type="video/mp4" />
+      </video>
+      <h1>Groupie Tracker</h1>
     </div>
-    {{end}}
+    <main>
+      <p class="fetch-count">Browse {{len .Artists}} Different Artists !!</p>
+      <div id="artists-container">
+        {{range .Artists}}
+        <div class="artist-card">
+          <img src="{{.Image}}" alt="{{.Name}}" />
+          <h3>{{.Name}}</h3>
+          <p>Created: <span>{{.CreationDate}}</span></p>
+          <p>Members: <span>{{len .Members}}</span></p>
+          <a href="/artist/{{.ID}}">View Details</a>
+        </div>
+        {{end}}
+      </div>
+    </main>
   </body>
 </html>

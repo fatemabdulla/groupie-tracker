@@ -1,0 +1,11 @@
+TODO:
+- /         DONE
+
+
+
+
+- /artists  : this route should 
+- /artist/1 : should return a page for the artist with ID==1
+    --> can be :   artist?id=1
+
+

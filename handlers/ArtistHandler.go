@@ -11,14 +11,14 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	case "GET":
 		id := strings.TrimPrefix(r.URL.Path, "/artist/")
 		fmt.Println(id)
-		tpl.ExecuteTemplate(w,"artist.html",nil)
+		tpl.ExecuteTemplate(w, "artist.html", nil)
 		/* for _, item := range tasks {
 			if item.ID == id {
 				json.NewEncoder(w).Encode(item)
 				return
 			}
 		} */
-		http.Error(w, "Task not found", http.StatusNotFound)
+
 	default:
 		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 	}
