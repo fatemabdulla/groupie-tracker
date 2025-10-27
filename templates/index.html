@@ -8,5 +8,14 @@
   </head>
   <body>
     <h1>Groupie Tracker</h1>
+    {{range .Artists}}
+    <div class="artist-card">
+      <img src="{{.Image}}" alt="{{.Name}}" />
+      <h3>{{.Name}}</h3>
+      <p>Created: {{.CreationDate}}</p>
+      <p>Members: {{len .Members}}</p>
+      <a href="/artist/{{.ID}}">View Details</a>
+    </div>
+    {{end}}
   </body>
 </html>

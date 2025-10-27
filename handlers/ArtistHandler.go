@@ -11,6 +11,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	case "GET":
 		id := strings.TrimPrefix(r.URL.Path, "/artist/")
 		fmt.Println(id)
+		tpl.ExecuteTemplate(w,"artist.html",nil)
 		/* for _, item := range tasks {
 			if item.ID == id {
 				json.NewEncoder(w).Encode(item)

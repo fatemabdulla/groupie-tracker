@@ -6,95 +6,85 @@ import (
 	"html/template"
 	"io"
 	"log"
+	"net/http"
 
 	"main/handlers"
 	"main/models"
-	"net/http"
 )
 
 var tpl *template.Template
 var ApiData *models.APIdata
 
+func init() {
+	// Initialize ApiData first
+	ApiData = &models.APIdata{}
+
+	var err error
+	ApiData.Artists, err = getAllArtists()
+	if err != nil {
+		log.Printf("Failed to fetch data: %v", err)
+	}
+}
+
 func main() {
 	var err error
 
-	// load all templates
+	// Load all templates
 	tpl, err = template.ParseGlob("templates/*.html")
 	if err != nil {
 		log.Fatal("Error parsing templates:", err)
 	}
 
-	// pass template reference to handlers
+	// Pass template reference to handlers
 	handlers.SetTemplates(tpl)
 	SetApiData(ApiData)
-	var ApiErr error
 
-
-	_, ApiErr = getAllArtists()
-
-	if ApiErr != nil {
-		fmt.Printf("    >", ApiErr)
-	}
-
-	// serve static files (css, js, images) from ./static folder
+	// Serve static files (css, js, images) from ./static folder
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
-	// web app routes
+	// Web app routes
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		switch r.URL.Path {
-		case "/", "/home":
-			handlers.HomeHandler(w, r, ApiData)
-		default:
+		if r.URL.Path != "/" {
 			handlers.ErrorPageHandler(w, http.StatusNotFound, "404 - Not Found: "+r.URL.Path)
+			return
 		}
+		handlers.HomeHandler(w, r, ApiData)
 	})
+
 	http.HandleFunc("/artist/", handlers.ArtistHandler)
 	http.HandleFunc("/artists", handlers.ArtistsHandler)
 
 	log.Println("Server starting on :8080...")
-	http.ListenAndServe(":8080", nil)
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		log.Fatal("Server failed to start:", err)
+	}
 }
 
 func getAllArtists() ([]models.Artist, error) {
-
 	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
 	if err != nil {
-		fmt.Println("Error making request:", err)
-		return nil, fmt.Errorf("Fix Later")
-
+		return nil, fmt.Errorf("error making request: %w", err)
 	}
 	defer resp.Body.Close()
 
 	// Check status code
 	if resp.StatusCode != http.StatusOK {
-		fmt.Printf("Error: received status code %d\n", resp.StatusCode)
-		return nil, fmt.Errorf("Fix Later")
+		return nil, fmt.Errorf("received status code %d", resp.StatusCode)
 	}
 
 	// Read response body
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		fmt.Println("Error reading response body:", err)
-		return nil, fmt.Errorf("Fix Later")
+		return nil, fmt.Errorf("error reading response body: %w", err)
 	}
 
 	// Parse JSON into slice of Artists
 	var artists []models.Artist
 	err = json.Unmarshal(body, &artists)
-	fmt.Println(artists[3])
 	if err != nil {
-		fmt.Println("Error parsing JSON:", err)
-		return nil, fmt.Errorf("Fix Later")
+		return nil, fmt.Errorf("error parsing JSON: %w", err)
 	}
 
-	// Print results
-	fmt.Printf("Successfully fetched %d artists\n\n", len(artists))
-	var artistsArr []models.Artist
-	for _, artist := range artists {
-		ApiData.Artists = append(ApiData.Artists, artist)
-		/* artistsArr = append(artistsArr, artist) */
-	}
-
-	return artistsArr, nil
-
+	fmt.Printf("Successfully fetched %d artists\n", len(artists))
+	return artists, nil
 }
