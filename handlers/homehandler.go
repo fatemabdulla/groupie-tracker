@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"fmt"
-
 	"net/http"
 	"os"
 )
@@ -45,19 +44,17 @@ type Card struct {
 	Rarity      string
 }
 
-func HomeHandler(w http.ResponseWriter, r *http.Request) {
+func HomeHandler(w http.ResponseWriter, r *http.Request, ApiData any) {
 	if r.Method != http.MethodGet {
 		fmt.Println("400 - Bad Request: wrong method on /home")
 		http.Error(w, "Invalid request method", http.StatusBadRequest)
 		return
 	}
 
-	fmt.Printf(fmt.Sprint(ApiData.Artists))
-
 	//to see if index.html exists and its not removed/renamed!
 	if _, err := os.Stat("./templates/index.html"); err == nil {
 		// index.html exists
-		err := tpl.ExecuteTemplate(w, "index.html", nil)
+		err := tpl.ExecuteTemplate(w, "index.html", ApiData)
 		if err != nil {
 			fmt.Println("500 - Internal Server Error (template error):", err)
 			ErrorPageHandler(w, http.StatusInternalServerError, "500 - Internal Server Error")

@@ -80,7 +80,7 @@ func ArtistsHandler(w http.ResponseWriter, r *http.Request) {
 		fmt.Println()
 	} */
 	w.Header().Set("Content-Type", "application/json")
-	ApiData.Artists = artists
+	/* ApiData.Artists = artists */
 
 	json.NewEncoder(w).Encode(artists)
 
