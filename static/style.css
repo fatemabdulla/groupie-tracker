@@ -6,8 +6,8 @@
 
 body {
   background-color: #121212;
-  font-family: Helvetica, sans-serif;
-  font-size: 24px;
+  font-family: "Poppins", sans-serif;
+  font-size: 22px;
   text-align: center;
   color: aliceblue;
 }
@@ -40,19 +40,17 @@ main {
 }
 
 .artist-card {
-  background-color: #f2109d;
   max-width: 300px;
   max-height: 400px;
-  color: #d3fa6e;
   padding: 10px;
   border-radius: 8px;
   margin: 10px;
 }
-.artist-card p {
-  color: #000100;
+.artist-card h3{
+  text-align: left;
 }
-.artist-card p span {
-  color: #d3fa6e;
+.artist-card span {
+  text-align: right;
 }
 .artist-card a,
 .artist-card a:visited {
