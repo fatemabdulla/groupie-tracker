@@ -3,16 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/static/favicon.ico" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=data_loss_prevention"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=calendar_month"
+    />
     <link rel="stylesheet" href="/static/style.css" />
     <title>Home - Groupie Tracker</title>
   </head>
   <body>
+    <nav class="floating-menu">
+      <a href="/artist/1"
+        ><span class="material-symbols-outlined"> calendar_month </span></a
+      >
+    </nav>
     <div id="hero-section">
       <video autoplay muted loop id="bgVideo">
         <source src="/static/bg-vid.mp4" type="video/mp4" />
@@ -25,11 +39,18 @@
         {{range .Artists}}
         <div class="artist-card" id="artist-{{.ID}}">
           <h3>{{.Name}}</h3>
-          <span>{{.CreationDate}}</span>
+          <span>-</span>
+          <span class="CreationDate">{{.CreationDate}}</span>
           <img src="{{.Image}}" alt="{{.Name}}" id="artist-{{.ID}}-img" />
 
           <p>Members: <span>{{len .Members}}</span></p>
-          <a href="/artist/{{.ID}}">View Details</a>
+          <a href="/artist/{{.ID}}"
+            ><button class="btn">
+              <span class="material-symbols-outlined"
+                >data_loss_prevention </span
+              >Read More
+            </button></a
+          >
         </div>
         {{end}}
       </div>
@@ -47,23 +68,23 @@
     clr_green = "#d0f76d";
 
     for (let i = 0; i < nodeList.length; i++) {
-      if (counter == 1) {
+      /* if (counter == 1) {
         nodeList[i].style.backgroundColor = clr_black;
         nodeList[i].style.color = clr_yellow;
-      }
-      if (counter == 2) {
+      } */
+      if (counter == 1) {
         nodeList[i].style.backgroundColor = clr_pink;
         nodeList[i].style.color = clr_yellow;
       }
-      if (counter == 3) {
+      if (counter == 2) {
         nodeList[i].style.backgroundColor = clr_yellow;
         nodeList[i].style.color = clr_pink;
       }
-      if (counter == 4) {
+      if (counter == 3) {
         nodeList[i].style.backgroundColor = clr_sage;
         nodeList[i].style.color = clr_green;
       }
-      if (counter >= 4) {
+      if (counter >= 3) {
         counter = 0;
       }
       counter++;
