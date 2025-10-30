@@ -13,3 +13,10 @@ TODO:
 - add readme.md
 
 
+!! NEW !!
+clicking on an artist card will now lead to another page showing
+ members
+creation date
+upcoming concerts & dates
+first album 
+doing this fucked up the styling for some reason but no issue ill fix it soon

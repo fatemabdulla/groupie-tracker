@@ -22,3 +22,16 @@ type Artist struct {
 	ConcertDates string   `json:"concertDates"`
 	Relations    string   `json:"relations"`
 }
+
+type LocationsResponse struct {
+	Locations []string `json:"locations"`
+}
+
+type DatesResponse struct {
+	Dates []string `json:"dates"`
+}
+
+type RelationsResponse struct {
+	DatesLocations map[string][]string `json:"datesLocations"`
+}
+

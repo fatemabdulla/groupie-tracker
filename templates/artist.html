@@ -1,14 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut icon" href="/static/favicon.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="/static/style.css" />
-    <title>Artist (id)</title>
-  </head>
-  <body>
-    <h1>Artist page</h1>
-    <p>(id:)</p>
-  </body>
-</html>
+<div class="artist-card" id="artist-{{.Artist.ID}}">
+    <h1>{{.Artist.Name}}</h1>
+    <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" id="artist-{{.Artist.ID}}-img" />
+
+    <p><strong>Creation Year:</strong> {{.Artist.CreationDate}}</p>
+    <p><strong>First Album:</strong> {{.Artist.FirstAlbum}}</p>
+
+    <h3>Members</h3>
+    <ul>
+        {{range .Artist.Members}}
+            <li>{{.}}</li>
+        {{end}}
+    </ul>
+
+    <h3>Upcoming Concerts</h3>
+    {{range $date, $cities := .Concerts}}
+        <p><b>{{$date}}</b></p>
+        <ul>
+            {{range $cities}}
+                <li>{{.}}</li>
+            {{end}}
+        </ul>
+    {{end}}
+
+    {{if not .Concerts}}
+        <p>No upcoming concerts found.</p>
+    {{end}}
+
+    <a href="/" class="btn">← Back</a>
+</div>

@@ -17,7 +17,6 @@ var tpl *template.Template
 var ApiData *models.APIdata
 
 func init() {
-
 	ApiData = &models.APIdata{}
 	var err error
 	ApiData.Artists, err = getAllArtists()
@@ -33,11 +32,9 @@ func main() {
 		log.Fatal("Error parsing templates:", err)
 	}
 
-	// pass template reference to handlers
 	handlers.SetTemplates(tpl)
-	SetApiData(ApiData)
+	handlers.SetApiData(ApiData) 
 
-	// tell go to serve the /static folder (for CSS to apply)
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -45,7 +42,7 @@ func main() {
 			handlers.ErrorPageHandler(w, http.StatusNotFound, "404 - Not Found: "+r.URL.Path)
 			return
 		}
-		handlers.HomeHandler(w, r, ApiData) //pass ApiData object that has an [] with all the artists
+		handlers.HomeHandler(w, r, ApiData)
 	})
 
 	http.HandleFunc("/artist/", handlers.ArtistHandler)
@@ -65,24 +62,20 @@ func getAllArtists() ([]models.Artist, error) {
 	}
 	defer resp.Body.Close()
 
-	// Check status code
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("received status code %d", resp.StatusCode)
 	}
 
-	// Read response body
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("error reading response body: %w", err)
 	}
 
-	// parse JSON into slice of Artists
 	var artists []models.Artist
 	err = json.Unmarshal(body, &artists)
 	if err != nil {
 		return nil, fmt.Errorf("error parsing JSON: %w", err)
 	}
 
-	/* 	fmt.Printf("Successfully fetched %d artists\n", len(artists)) */
 	return artists, nil
 }
