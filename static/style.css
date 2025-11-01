@@ -107,3 +107,91 @@ a:hover,
   object-position: center top;
   z-index: 1;
 }
+.artist-card-page {
+  max-width: 750px;
+  margin: 90px auto;
+  padding: 35px;
+  background: rgba(18, 18, 18, 0.9);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  color: #e8e8e8;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.artist-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.artist-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  transition: transform 0.25s ease;
+}
+
+.artist-img:hover {
+  transform: scale(1.05);
+}
+
+.artist-name {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.artist-info p {
+  margin: 8px 0;
+  font-size: 1.05rem;
+}
+
+h3 {
+  margin-top: 25px;
+  font-size: 1.3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding-bottom: 6px;
+}
+
+.artist-members li,
+.concerts li {
+  margin: 5px 0;
+  font-size: 1rem;
+}
+
+.concert-block {
+  margin-bottom: 12px;
+}
+
+.concert-date {
+  font-weight: bold;
+  font-size: 1.05rem;
+  margin: 7px 0 4px;
+}
+
+.no-concerts {
+  margin-top: 10px;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* Back Button */
+.btn-back {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 20px;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.25s ease;
+}
+
+.btn-back:hover {
+  border-color: #fff;
+  background-color: rgba(255,255,255,0.1);
+}

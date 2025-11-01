@@ -4,19 +4,12 @@ TODO:
 
 
 
-- /artists  : not implemented yet
-- /artist/1 : should return a page for the artist with ID==1
+- artists  : not implemented yet
+- artist/1 : should return a page for the artist with ID==1
     --> can be :   artist?id=1
 - use other APIs (location/relations)
 - error pages (style and functionality)
 - add footer
 - add readme.md
-
-
-!! NEW !!
-clicking on an artist card will now lead to another page showing
- members
-creation date
-upcoming concerts & dates
-first album 
-doing this fucked up the styling for some reason but no issue ill fix it soon
+- /style arist page
+- /fix index styling

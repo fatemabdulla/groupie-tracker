@@ -1,30 +1,52 @@
-<div class="artist-card" id="artist-{{.Artist.ID}}">
-    <h1>{{.Artist.Name}}</h1>
-    <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" id="artist-{{.Artist.ID}}-img" />
+<!DOCTYPE html>
+<html lang="en">
 
-    <p><strong>Creation Year:</strong> {{.Artist.CreationDate}}</p>
-    <p><strong>First Album:</strong> {{.Artist.FirstAlbum}}</p>
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artist - Groupie Tracker</title>
+</head>
+
+<body>
+    <div class="artist-card-page" id="artist-{{.Artist.ID}}">
+    <div class="artist-header">
+        <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" class="artist-img" />
+        <h1 class="artist-name">{{.Artist.Name}}</h1>
+    </div>
+
+    <div class="artist-info">
+        <p><strong>Creation Year:</strong> {{.Artist.CreationDate}}</p>
+        <p><strong>First Album:</strong> {{.Artist.FirstAlbum}}</p>
+    </div>
 
     <h3>Members</h3>
-    <ul>
+    <ul class="artist-members">
         {{range .Artist.Members}}
             <li>{{.}}</li>
         {{end}}
     </ul>
 
     <h3>Upcoming Concerts</h3>
-    {{range $date, $cities := .Concerts}}
-        <p><b>{{$date}}</b></p>
-        <ul>
-            {{range $cities}}
-                <li>{{.}}</li>
-            {{end}}
-        </ul>
-    {{end}}
+    <div class="concerts">
+        {{range $date, $cities := .Concerts}}
+            <div class="concert-block">
+                <p class="concert-date">{{$date}}</p>
+                <ul>
+                    {{range $cities}}
+                        <li>{{.}}</li>
+                    {{end}}
+                </ul>
+            </div>
+        {{end}}
+    </div>
 
     {{if not .Concerts}}
-        <p>No upcoming concerts found.</p>
+        <p class="no-concerts">No upcoming concerts found.</p>
     {{end}}
 
-    <a href="/" class="btn">← Back</a>
+    <a href="/" class="btn-back">← Back</a>
 </div>
+</body>
+
+</html>
