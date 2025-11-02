@@ -21,6 +21,7 @@ func init() {
 	var err error
 	ApiData.Artists, err = getAllArtists()
 	if err != nil {
+		ApiData.IsError = true
 		log.Printf("Failed to fetch data: %v", err)
 	}
 }
@@ -30,16 +31,17 @@ func main() {
 	tpl, err = template.ParseGlob("templates/*.html")
 	if err != nil {
 		log.Fatal("Error parsing templates:", err)
+		//ErrorPageHandler(w,http.StatusInternalServerError, "failed to parse html pages.")
 	}
 
 	handlers.SetTemplates(tpl)
-	handlers.SetApiData(ApiData) 
+	handlers.SetApiData(ApiData)
 
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
-			handlers.ErrorPageHandler(w, http.StatusNotFound, "404 - Not Found: "+r.URL.Path)
+			handlers.ErrorPageHandler(w, http.StatusNotFound, "The requested page: "+r.URL.Path+" Was not Found.")
 			return
 		}
 		handlers.HomeHandler(w, r, ApiData)

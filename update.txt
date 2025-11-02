@@ -1,15 +1,12 @@
 TODO:
 - /      :   DONE
+artists/1  :      Done  (however they need to be linked)!
+- use other APIs (location/relations) (should be done?)
 
 
+whats left: 
 
-
-- artists  : not implemented yet
-- artist/1 : should return a page for the artist with ID==1
-    --> can be :   artist?id=1
-- use other APIs (location/relations)
 - error pages (style and functionality)
-- add footer
 - add readme.md
 - /style arist page
 - /fix index styling

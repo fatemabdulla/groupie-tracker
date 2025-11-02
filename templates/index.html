@@ -39,7 +39,9 @@
 
     <main>
       <p class="fetch-count">Browse {{len .Artists}} Different Artists</p>
-
+      {{if .IsError}}
+      <p class="api-error-msg">Sorry there is an issue</p>
+      {{else}}
       <div id="artists-container">
         {{range .Artists}}
         <div class="artist-card" id="artist-{{.ID}}">
@@ -56,6 +58,7 @@
         </div>
         {{end}}
       </div>
+      {{end}}
     </main>
 
     <script>

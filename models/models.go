@@ -1,6 +1,7 @@
 package models
 
 type APIdata struct {
+	IsError   bool
 	Locations []Location
 	Artists   []Artist
 }
@@ -34,4 +35,3 @@ type DatesResponse struct {
 type RelationsResponse struct {
 	DatesLocations map[string][]string `json:"datesLocations"`
 }
-
