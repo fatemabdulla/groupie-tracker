@@ -16,6 +16,10 @@ main {
   margin-top: 50px;
 }
 
+ul {
+  list-style-type: none;
+}
+
 #artists-container {
   margin-top: 30px;
   background-color: #121212;
@@ -31,11 +35,11 @@ main {
   padding: 10px;
   border-radius: 8px;
   margin: 10px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;  
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .artist-card:hover {
-  transform: translateY(2px) scale(1.05);  
+  transform: translateY(2px) scale(1.05);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5); /* subtle shadow */
 }
 
@@ -95,7 +99,7 @@ a:hover,
   z-index: 2;
   font-size: 63px;
   padding: 20px;
-  transform: translateY(-200px); 
+  transform: translateY(-200px);
 }
 
 #bgVideo {
@@ -116,8 +120,8 @@ a:hover,
   border-radius: 18px;
   backdrop-filter: blur(12px);
   color: #e8e8e8;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
-  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .artist-header {
@@ -132,7 +136,7 @@ a:hover,
   height: 160px;
   border-radius: 18px;
   object-fit: cover;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s ease;
 }
 
@@ -154,7 +158,7 @@ a:hover,
 h3 {
   margin-top: 25px;
   font-size: 1.3rem;
-  border-bottom: 1px solid rgba(255,255,255,0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   padding-bottom: 6px;
 }
 
@@ -194,9 +198,9 @@ h3 {
 
 .btn-back:hover {
   border-color: #fff;
-  background-color: rgba(255,255,255,0.1);
+  background-color: rgba(255, 255, 255, 0.1);
 }
-.api-error-msg{
+.api-error-msg {
   font-size: 18px;
   margin: 40px;
 }
