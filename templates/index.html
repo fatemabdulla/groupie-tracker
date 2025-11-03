@@ -24,11 +24,11 @@
   </head>
 
   <body>
-    <nav class="floating-menu">
+    <!-- <nav class="floating-menu">
       <a href="/artist/1">
         <span class="material-symbols-outlined"> calendar_month </span>
       </a>
-    </nav>
+    </nav> -->
 
     <div id="hero-section">
       <video autoplay muted loop id="bgVideo">
@@ -40,7 +40,10 @@
     <main>
       <p class="fetch-count">Browse {{len .Artists}} Different Artists</p>
       {{if .IsError}}
-      <p class="api-error-msg">Sorry there is an issue</p>
+      <p class="api-error-msg">
+        Sorry there is an issue with the api, please report to
+        <a href="https://github.com/fatima-ali97">Fatema</a> ASAP.
+      </p>
       {{else}}
       <div id="artists-container">
         {{range .Artists}}
@@ -68,7 +71,7 @@
     <script>
       const nodeList = document.querySelectorAll(".artist-card");
       function visitFunc(id) {
-        window.open("./artist/"+id, "_top");
+        window.open("./artist/" + id, "_top");
       }
 
       // Avoid crash if artist 21 doesn't exist

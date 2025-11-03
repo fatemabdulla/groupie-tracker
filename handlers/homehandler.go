@@ -46,8 +46,7 @@ type Card struct {
 
 func HomeHandler(w http.ResponseWriter, r *http.Request, ApiData any) {
 	if r.Method != http.MethodGet {
-		fmt.Println("400 - Bad Request: wrong method on /home")
-		http.Error(w, "Invalid request method", http.StatusBadRequest)
+		ErrorPageHandler(w , http.StatusBadRequest ,"Bad Request: wrong method on /home")
 		return
 	}
 
@@ -57,7 +56,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request, ApiData any) {
 		err := tpl.ExecuteTemplate(w, "index.html", ApiData)
 		if err != nil {
 			fmt.Println("500 - Internal Server Error (template error):", err)
-			ErrorPageHandler(w, http.StatusInternalServerError, "500 - Internal Server Error")
+			ErrorPageHandler(w, http.StatusInternalServerError, "Internal Server Error")
 		}
 	} else {
 		ErrorPageHandler(w, http.StatusInternalServerError, "Could not find Index.html")
