@@ -11,9 +11,18 @@ import (
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	id := strings.TrimPrefix(r.URL.Path, "/artist/")
+	if id == "" {
+		ErrorPageHandler(w , http.StatusBadRequest ,"Please Enter a valid Path")
+		return
+	}
 	artistID, err := strconv.Atoi(id)
+	if artistID ==0  {
+		ErrorPageHandler(w , http.StatusBadRequest ,"Invalid Artist ID")
+		return
+	}
 	if err != nil {
-		http.Error(w, "Invalid artist ID", http.StatusBadRequest)
+		ErrorPageHandler(w , http.StatusBadRequest ,"Invalid Artist Request")
+		//http.Error(w, "Invalid artist ID", http.StatusBadRequest)
 		return
 	}
 

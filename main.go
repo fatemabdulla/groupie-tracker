@@ -48,7 +48,7 @@ func main() {
 	})
 
 	http.HandleFunc("/artist/", handlers.ArtistHandler)
-	http.HandleFunc("/artists", handlers.ArtistsHandler)
+	
 
 	fmt.Println("\033[32m" + time.Now().Format(time.RFC822) + " Server starting on :8080" + "\033[0m")
 	if err := http.ListenAndServe(":8080", nil); err != nil {
