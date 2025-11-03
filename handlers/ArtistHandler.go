@@ -39,7 +39,11 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resp, _ := http.Get(artist.Relations)
+	resp, respErr:= http.Get(artist.Relations)
+	if respErr != nil {
+		ErrorPageHandler(w , http.StatusInternalServerError ,"An Error Occurred In Relations.")
+		
+	}
 	defer resp.Body.Close()
 
 	var rel models.RelationsResponse
