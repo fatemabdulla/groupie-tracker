@@ -44,7 +44,11 @@
       {{else}}
       <div id="artists-container">
         {{range .Artists}}
-        <div class="artist-card" id="artist-{{.ID}}">
+        <div
+          class="artist-card"
+          id="artist-{{.ID}}"
+          onmouseup="visitFunc('{{.ID}}')"
+        >
           <h3>{{.Name}}</h3>
           <span>-</span>
           <span class="CreationDate">{{.CreationDate}}</span>
@@ -52,9 +56,9 @@
           <img src="{{.Image}}" alt="{{.Name}}" id="artist-{{.ID}}-img" />
 
           <p>Members: <span>{{len .Members}}</span></p>
-          <a href="/artist/{{.ID}}">
+          <!-- <a href="/artist/{{.ID}}">
             <button class="btn">Read More</button>
-          </a>
+          </a> -->
         </div>
         {{end}}
       </div>
@@ -63,6 +67,9 @@
 
     <script>
       const nodeList = document.querySelectorAll(".artist-card");
+      function visitFunc(id) {
+        window.open("./artist/"+id, "_top");
+      }
 
       // Avoid crash if artist 21 doesn't exist
       const halal = document.getElementById("artist-21-img");
