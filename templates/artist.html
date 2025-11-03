@@ -1,52 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="/static/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="/static/style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Artist - Groupie Tracker</title>
-</head>
+  </head>
 
-<body>
+  <body>
     <div class="artist-card-page" id="artist-{{.Artist.ID}}">
-    <div class="artist-header">
-        <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}" class="artist-img" />
+      <div class="artist-header">
+        <img
+          src="{{.Artist.Image}}"
+          alt="{{.Artist.Name}}"
+          class="artist-img"
+        />
         <h1 class="artist-name">{{.Artist.Name}}</h1>
-    </div>
+      </div>
 
-    <div class="artist-info">
+      <div class="artist-info">
         <p><strong>Creation Year:</strong> {{.Artist.CreationDate}}</p>
         <p><strong>First Album:</strong> {{.Artist.FirstAlbum}}</p>
-    </div>
+      </div>
 
-    <h3>Members</h3>
-    <ul class="artist-members">
+      <h3>Members</h3>
+      <ul class="artist-members">
         {{range .Artist.Members}}
-            <li>{{.}}</li>
+        <li>{{.}}</li>
         {{end}}
-    </ul>
+      </ul>
 
-    <h3>Upcoming Concerts</h3>
-    <div class="concerts">
+      <h3>Upcoming Concerts</h3>
+      <div class="concerts">
         {{range $date, $cities := .Concerts}}
-            <div class="concert-block">
-                <p class="concert-date">{{$date}}</p>
-                <ul>
-                    {{range $cities}}
-                        <li>{{.}}</li>
-                    {{end}}
-                </ul>
-            </div>
+        <div class="concert-block">
+          <p class="concert-date">{{$date}}</p>
+          <ul>
+            {{range $cities}}
+            <li>{{.}}</li>
+            {{end}}
+          </ul>
+        </div>
         {{end}}
+      </div>
+
+      {{if not .Concerts}}
+      <p class="no-concerts">No upcoming concerts found.</p>
+      {{end}}
+
+      <a href="/" class="btn-back">← Back</a>
     </div>
-
-    {{if not .Concerts}}
-        <p class="no-concerts">No upcoming concerts found.</p>
-    {{end}}
-
-    <a href="/" class="btn-back">← Back</a>
-</div>
-</body>
-
+  </body>
 </html>
