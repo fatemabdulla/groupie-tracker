@@ -1,7 +1,7 @@
-package main
+ package main
 
-import "main/models"
+/* import "main/models"
 
 func SetApiData(d *models.APIdata) {
 	ApiData = d
-}
+}  */
