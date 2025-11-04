@@ -5,7 +5,7 @@
     <link rel="shortcut icon" href="/static/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="/static/style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Artist - Groupie Tracker</title>
+    <title>{{.Artist.Name}}</title>
   </head>
 
   <body>
@@ -24,14 +24,14 @@
         <p><strong>First Album:</strong> {{.Artist.FirstAlbum}}</p>
       </div>
 
-      <h3>Members</h3>
+      <h3 style="margin-top: 70px">Members</h3>
       <ul class="artist-members">
         {{range .Artist.Members}}
         <li>{{.}}</li>
         {{end}}
       </ul>
 
-      <h3>Upcoming Concerts</h3>
+      <h3 style="margin-top: 50px">Upcoming Concerts</h3>
       <div class="concerts">
         {{range $date, $cities := .Concerts}}
         <div class="concert-block">

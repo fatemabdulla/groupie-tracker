@@ -38,7 +38,7 @@ p a:visited {
   width: 300px;
   height: 400px;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 3px;
   margin: 10px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
