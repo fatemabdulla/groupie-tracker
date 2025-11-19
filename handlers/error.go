@@ -15,6 +15,7 @@ func ErrorPageHandler(w http.ResponseWriter, statusCode int, message string) {
 	errObj := err{
 		Code: statusCode, ErrorMsg: message,
 	}
+	w.WriteHeader(statusCode)
 
 	err := tpl.ExecuteTemplate(w, "error.html", errObj)
 	if err != nil {

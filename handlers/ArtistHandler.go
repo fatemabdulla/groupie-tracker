@@ -16,11 +16,11 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	artistID, err := strconv.Atoi(id)
 	if id == "0" {
-		ErrorPageHandler(w, http.StatusBadRequest, "Zero Is An Invalid Artist ID. Example: /artist/3")
+		ErrorPageHandler(w, http.StatusNotFound, "Zero Is An Invalid Artist ID. Example: /artist/3")
 		return
 	}
 	if err != nil {
-		ErrorPageHandler(w, http.StatusBadRequest, "Invalid Artist Request. Example: /artist/3")
+		ErrorPageHandler(w, http.StatusNotFound, "Invalid Artist Request. Example: /artist/3")
 		//http.Error(w, "Invalid artist ID", http.StatusBadRequest)
 		return
 	}
