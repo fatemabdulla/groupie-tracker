@@ -33,17 +33,6 @@ import (
 	Artists []Artist `json:"artists_entries"`
 } */
 
-type Card struct {
-	ID          string
-	Name        string
-	ReleasedAt  string
-	ScryfallURI string
-	ManaCost    string
-	TypeLine    string
-	OracleText  string
-	Rarity      string
-}
-
 func HomeHandler(w http.ResponseWriter, r *http.Request, ApiData any) {
 	if r.Method != http.MethodGet {
 		ErrorPageHandler(w , http.StatusBadRequest ,"Bad Request: wrong method on /home")
