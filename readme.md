@@ -25,8 +25,3 @@ go run .
 ```
 
 Once the server starts, visit `http://localhost:8080` in your preferred browser.
-
-
-# Implementation
-
-
