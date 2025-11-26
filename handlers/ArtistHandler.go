@@ -34,7 +34,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if artist.ID == 0 {
-		ErrorPageHandler(w, http.StatusBadRequest, "No artist with ID: "+string(id))
+		ErrorPageHandler(w, http.StatusNotFound, "No artist with ID: "+string(id))
 		return
 	}
 
